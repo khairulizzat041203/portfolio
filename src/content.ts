@@ -6,7 +6,7 @@
  */
 
 export type Placeholder = `[ADD: ${string}]`;
-const todo = (what: string): Placeholder => `[ADD: ${what}]`;
+export const todo = (what: string): Placeholder => `[ADD: ${what}]`;
 
 export const isPlaceholder = (value: string): value is Placeholder =>
   value.startsWith("[ADD:");
@@ -173,11 +173,14 @@ export const projects: Project[] = [
       "Predict whether a student will use an AI assistant again, from 10,000 synthetic records.",
     approach: [
       "Built a backpropagation neural network (BPNN) and compared seven optimizers.",
-      "Handled class imbalance with SMOTE.",
+      "Handled class imbalance with class weights and focal loss. In a later test, adding SMOTE as well lowered the accuracy.",
       "Worked in a team of five. My experiments tested Adam, AdamW and RMSprop with the ELU activation.",
     ],
-    result: [todo("AI assistant usage result: best optimizer and its score")],
-    tools: ["Python", "TensorFlow", "Keras", "scikit-learn", "BPNN", "SMOTE"],
+    result: [
+      "RMSprop with ELU, one of my experiments, scored highest: 74.2% test accuracy, averaged over three re-runs of the project's setup.",
+      "Always guessing \"will use again\" scores 70.7%, and a simple rule based on how the session ended scores 74.3%. The network found little beyond that one signal.",
+    ],
+    tools: ["Python", "TensorFlow", "Keras", "scikit-learn", "BPNN"],
     link: "https://github.com/khairulizzat041203/ai-assistant-bpnn",
   },
 ];
