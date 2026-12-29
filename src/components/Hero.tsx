@@ -9,8 +9,9 @@ export function Hero() {
   return (
     <section
       aria-labelledby="name"
-      className="flex min-h-[calc(100svh-var(--header))] flex-col justify-between gap-6 pt-6 pb-8 sm:pt-10 sm:pb-12"
+      className="relative isolate flex min-h-[calc(100svh-var(--header))] flex-col justify-between gap-6 pt-6 pb-8 sm:pt-10 sm:pb-12"
     >
+      <div aria-hidden="true" className="landscape absolute inset-x-0 -top-(--header) bottom-0 -z-1" />
       <div className="page">
         <h1 id="name" className="label sm:text-sm">
           {person.fullName}

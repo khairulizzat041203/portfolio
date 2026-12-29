@@ -75,7 +75,7 @@ export function NameCanvas({ words, button }: Props) {
         <button
           type="button"
           onClick={() => field.current?.sweep()}
-          className="label line-link py-1 text-muted hover:text-ink motion-reduce:hidden"
+          className="label line-link py-1 motion-reduce:hidden"
         >
           {button}
         </button>

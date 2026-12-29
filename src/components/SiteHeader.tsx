@@ -5,7 +5,7 @@ import { ThemeToggle } from "./ThemeToggle";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-10 h-(--header) bg-bg">
+    <header className="sticky top-0 z-10 site-header h-(--header) bg-bg">
       <div className="page flex h-full items-center justify-between gap-6">
         <Link href="/" className="label line-link py-2 font-medium">
           {person.shortName.join(" ")}

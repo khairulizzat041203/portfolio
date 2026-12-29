@@ -38,7 +38,9 @@ One accent. It is a raspberry pink, a nod to the pink that SHAP plots use for "p
 | `line` (decorative rules) | `#2A2F2C` | | `#CBD0CB` | |
 | `accent` | `#FF4F7B` | 6.1 | `#C2114A` | 5.5 |
 
-All text colours pass WCAG AA (4.5) on `bg` and `surface`; control borders pass 3.0. Accent is for meaning and emphasis only, never large fills. No gradients.
+All text colours pass WCAG AA (4.5) on `bg` and `surface`; control borders pass 3.0. Accent is for meaning and emphasis only, never large fills. No decorative gradients in the interface.
+
+The hero is the one exception: a painted landscape, night in the dark theme and pale morning in the light one. It is original, drawn by `scripts/paint-landscape.py`, and kept dark or pale enough for the text on top. It fades into the page colour before the next section.
 
 ## 3. Type
 

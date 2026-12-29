@@ -126,6 +126,39 @@
   }
 }
 
+/* The painted landscape behind the hero. Only the picture for the current theme
+   and screen shape is downloaded. Made by scripts/paint-landscape.py. */
+.landscape {
+  background: url("./landscape/night-wide.webp") 50% 100% / cover no-repeat;
+  [data-theme="light"] & {
+    background-image: url("./landscape/day-wide.webp");
+  }
+  @media (max-aspect-ratio: 1/1) {
+    background-image: url("./landscape/night-tall.webp");
+    [data-theme="light"] & {
+      background-image: url("./landscape/day-tall.webp");
+    }
+  }
+  @media (forced-colors: active) {
+    display: none;
+  }
+}
+
+/* The bar is clear over the sky and turns solid before any text slides under it.
+   Browsers without scroll-driven animation keep it solid. */
+@keyframes clear-bar {
+  from {
+    background-color: transparent;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: clear-bar linear both;
+    animation-timeline: scroll();
+    animation-range: 0 1.5rem;
+  }
+}
+
 /* The theme button shows the theme it will switch to. */
 [data-theme="light"] .when-dark,
 :root:not([data-theme="light"]) .when-light {
