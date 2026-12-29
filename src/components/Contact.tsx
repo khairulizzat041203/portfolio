@@ -29,8 +29,8 @@ export function Contact() {
           <Row label="Available">{person.availability.replace("Available f", "F")}</Row>
           <Row label="Based in">{person.location}</Row>
           <Row label="LinkedIn">
-            <a href={person.linkedin} className="line-link">
-              muhammad-khairul-izzat-khalid
+            <a href={person.linkedin} className="line-link break-words">
+              {person.linkedin.split("/in/")[1]}
             </a>
           </Row>
           <Row label="GitHub">

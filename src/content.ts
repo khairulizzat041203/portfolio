@@ -61,7 +61,7 @@ export const person = {
   location: "Kota Damansara, Selangor",
   availability: "Available full-time from mid-March 2027",
   email: "khairulizzat0412@gmail.com",
-  linkedin: "https://www.linkedin.com/in/muhammad-khairul-izzat-khalid",
+  linkedin: "https://www.linkedin.com/in/muhammad-khairul-izzat-khalid-8086622a1",
   github: "https://github.com/khairulizzat041203" as string,
   /** Put the PDF in /public, then write its path here, for example "/resume.pdf". */
   resume: todo("resume PDF file") as string,
