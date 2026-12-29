@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg: #0e100f;
+  --surface: #171a18;
+  --ink: #eceeea;
+  --muted: #9ba19c;
+  --line-strong: #69706b;
+  --line: #2a2f2c;
+  --accent: #ff4f7b;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gutter: 1.25rem;
+  --header: 4rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f2f4f1;
+  --surface: #e6e9e5;
+  --ink: #141715;
+  --muted: #555c57;
+  --line-strong: #7c847e;
+  --line: #cbd0cb;
+  --accent: #c2114a;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 3rem;
+  }
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line-strong: var(--line-strong);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+
+  --font-display: var(--font-anybody);
+  --font-sans: var(--font-schibsted);
+  --font-mono: var(--font-martian);
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+
+  --ease-out: var(--ease);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--header) + 1rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-schibsted), sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Emphasis comes from letter width, like a bar growing. */
+@utility display {
+  font-family: var(--font-anybody), sans-serif;
+  font-stretch: 78%;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+@utility wide {
+  font-stretch: 128%;
+}
+
+@utility label {
+  font-family: var(--font-martian), monospace;
+  font-stretch: 87%;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+@utility page {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Links get an underline that is drawn from the baseline on hover. */
+@utility line-link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 150ms var(--ease);
+  &:hover,
+  &[aria-current="true"] {
+    background-size: 100% 1px;
+  }
+}
+
+/* The theme button shows the theme it will switch to. */
+[data-theme="light"] .when-dark,
+:root:not([data-theme="light"]) .when-light {
+  display: none;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu[open] {
+    animation: menu-in 250ms var(--ease);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
