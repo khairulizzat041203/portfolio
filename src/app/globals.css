@@ -216,6 +216,54 @@
   }
 }
 
+/* Page changes: a quick fade, with project titles travelling between pages. */
+::view-transition-old(.page) {
+  animation: 120ms ease-out both page-out;
+}
+::view-transition-new(.page) {
+  animation: 300ms var(--ease) 60ms both page-in;
+}
+::view-transition-group(.title) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease);
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Windows high-contrast mode: use the visitor's own colours, and keep the bars. */
+@media (forced-colors: active) {
+  :root,
+  :root[data-theme="light"] {
+    --bg: Canvas;
+    --surface: Canvas;
+    --ink: CanvasText;
+    --muted: CanvasText;
+    --line-strong: CanvasText;
+    --line: GrayText;
+    --accent: Highlight;
+  }
+  .bg-ink,
+  .bg-accent,
+  .slider {
+    forced-color-adjust: none;
+  }
+}
+
 @keyframes menu-in {
   from {
     opacity: 0;

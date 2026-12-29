@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { hero, person } from "@/content";
 import type { NameField } from "@/lib/nameField";
 
 /** Lets the page become usable before the drawing starts. */
@@ -11,7 +10,14 @@ const idle = () =>
     else setTimeout(resolve, 100);
   });
 
-export function NameCanvas() {
+interface Props {
+  /** One line on wide screens, one line per word on phones. */
+  words: string[];
+  button: string;
+}
+
+export function NameCanvas({ words, button }: Props) {
+  const text = words.join(" ");
   const canvas = useRef<HTMLCanvasElement>(null);
   const field = useRef<NameField | null>(null);
 
@@ -30,11 +36,11 @@ export function NameCanvas() {
       const fontFamily = getComputedStyle(element).fontFamily;
       const [{ createNameField }] = await Promise.all([
         import("@/lib/nameField"),
-        document.fonts.load(`750 200px ${fontFamily}`, person.shortName.join(" ")),
+        document.fonts.load(`750 200px ${fontFamily}`, text),
       ]);
       if (id !== run) return; // Unmounted or restarted while loading.
       field.current = createNameField(element, {
-        words: person.shortName,
+        words: text.split(" "),
         fontFamily,
         still: reduced.matches,
       });
@@ -48,7 +54,7 @@ export function NameCanvas() {
       field.current?.destroy();
       field.current = null;
     };
-  }, []);
+  }, [text]);
 
   return (
     <div className="relative">
@@ -58,7 +64,7 @@ export function NameCanvas() {
         <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full font-display" />
         <noscript>
           <span aria-hidden="true" className="display text-[18vw] leading-none">
-            {person.shortName.join(" ")}
+            {text}
           </span>
         </noscript>
       </div>
@@ -68,7 +74,7 @@ export function NameCanvas() {
           onClick={() => field.current?.sweep()}
           className="label line-link py-1 text-muted hover:text-ink motion-reduce:hidden"
         >
-          {hero.lookInside}
+          {button}
         </button>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { hero, person } from "@/content";
+import { hero, isPlaceholder, person } from "@/content";
 import { Magnetic } from "./Magnetic";
 import { NameCanvas } from "./NameCanvas";
 
@@ -19,7 +19,7 @@ export function Hero() {
         </h1>
       </div>
 
-      <NameCanvas />
+      <NameCanvas words={person.shortName} button={hero.lookInside} />
 
       <div className="page grid items-end gap-x-12 gap-y-6 md:grid-cols-[7fr_5fr]">
         <p className="display max-w-[15em] text-[clamp(2rem,3.6vw,3.25rem)] text-balance">
@@ -41,6 +41,11 @@ export function Hero() {
                 {hero.secondaryAction}
               </a>
             </Magnetic>
+            {!isPlaceholder(person.resume) && (
+              <a href={person.resume} download className={`${button} border-line-strong hover:border-ink hover:bg-ink hover:text-bg`}>
+                {hero.resumeAction}
+              </a>
+            )}
           </div>
         </div>
       </div>

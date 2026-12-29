@@ -1,6 +1,6 @@
 # DESIGN.md
 
-Status: **approved 29 December 2026**. Phases 1 to 3 built.
+Status: **approved 29 December 2026**. Phases 1 to 4 built.
 
 ## 1. Concept: "Shows its working"
 
@@ -86,7 +86,7 @@ Projects come before About because a recruiter has 30 seconds. Contact stays in 
 - Hover 150ms. Press scale .97 in 100ms. Reveal 450ms. Page change 300ms. Ease-out `cubic-bezier(.2,.8,.2,1)`.
 - Lines and bars draw themselves as they scroll into view, using CSS scroll-driven animation. Text is never hidden, and browsers without support show the finished drawing.
 - Magnetic pull (up to 6px) on the two main hero buttons only.
-- Desktop cursor: a thin vertical baseline that appears over interactive drawings. The normal pointer stays everywhere else, because replacing it hurts usability.
+- Desktop cursor: a thin vertical baseline over the hero, the leakage slider and the project list. The normal pointer always stays visible, because replacing it hurts usability.
 - `prefers-reduced-motion`: still frames, no parallax, instant page changes.
 
 ## 7. Technical choices

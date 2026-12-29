@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { projects } from "@/content";
 import { ProjectPreview } from "./drawings/ProjectPreview";
+import { SharedTitle } from "./PageTransition";
+import { ProjectCursor } from "./ProjectCursor";
 import { SectionShell } from "./SectionShell";
 
 /** An index, not a card grid. The first project gets the most room. */
 export function Projects() {
   return (
     <SectionShell id="projects">
-      <ul className="mt-10 border-b border-line md:mt-16">
+      <ul className="relative isolate mt-10 border-b border-line md:mt-16">
         {projects.map((project, index) => {
           const lead = index === 0;
           return (
@@ -28,7 +30,7 @@ export function Projects() {
                     href={`/projects/${project.slug}`}
                     className="outline-none transition-[font-stretch,color] duration-250 ease-out after:absolute after:inset-0 group-hover:text-accent"
                   >
-                    {project.title}
+                    <SharedTitle slug={project.slug}>{project.title}</SharedTitle>
                   </Link>
                 </h3>
                 <p className="label mt-3 text-muted">
@@ -42,6 +44,7 @@ export function Projects() {
             </li>
           );
         })}
+        <ProjectCursor />
       </ul>
     </SectionShell>
   );

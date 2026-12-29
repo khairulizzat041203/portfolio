@@ -42,7 +42,11 @@ export function Contact() {
           </Row>
           <Row label="Resume">
             <Fact value={person.resume}>
-              <a href={person.resume} download className="line-link">
+              <a
+                href={person.resume}
+                download
+                className="inline-block rounded-[2px] border border-line-strong px-4 py-2 font-semibold transition-[scale,border-color] duration-150 ease-out hover:border-ink active:scale-[.97]"
+              >
                 Download PDF
               </a>
             </Fact>

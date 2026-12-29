@@ -79,7 +79,17 @@ export const hero = {
   intro: "Intelligent Systems Engineering graduate, UiTM.",
   primaryAction: "See projects",
   secondaryAction: "Email me",
+  /** Shown once person.resume is set. */
+  resumeAction: "Resume (PDF)",
   lookInside: "Look inside the name",
+};
+
+export const notFoundPage = {
+  title: "Page not found",
+  text: "The link may be old, or the address may have a typing mistake.",
+  lookInside: "Look inside the number",
+  home: "Go to the home page",
+  projects: "See the projects",
 };
 
 /** The order here sets the order and the number keys in the menu. */
@@ -268,6 +278,9 @@ export const experience: Job[] = [
     dates: "2022 - 2024",
   },
 ];
+
+/** Used in the data for search engines. */
+export const education = ["UiTM Shah Alam", "UiTM Arau"];
 
 export const experienceNote =
   "Bars are drawn to scale. Hollow ends mark years where only the year is given, not the month.";

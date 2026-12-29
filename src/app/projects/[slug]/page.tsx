@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { CaseDrawing } from "@/components/drawings/CaseDrawing";
 import { Fact } from "@/components/Fact";
+import { PageTransition, SharedTitle } from "@/components/PageTransition";
 import { projects } from "@/content";
+import { openGraph } from "@/lib/openGraph";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -19,7 +21,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
-  return project ? { title: project.title, description: project.summary } : {};
+  if (!project) return {};
+  return {
+    title: project.title,
+    description: project.summary,
+    alternates: { canonical: `/projects/${slug}` },
+    openGraph: { ...openGraph, title: project.title, description: project.summary, url: `/projects/${slug}` },
+  };
 }
 
 function Part({ title, children }: { title: string; children: ReactNode }) {
@@ -39,6 +47,7 @@ export default async function ProjectPage({ params }: Props) {
   const next = projects[(index + 1) % projects.length];
 
   return (
+    <PageTransition>
     <article className="page pt-6 sm:pt-10">
       <Link href="/#projects" className="label line-link py-1 text-muted hover:text-ink">
         All projects
@@ -49,7 +58,7 @@ export default async function ProjectPage({ params }: Props) {
             project.title.length > 12 ? "text-[clamp(2.5rem,6vw,4.5rem)]" : "text-[clamp(4rem,13vw,10rem)]"
           }`}
         >
-          {project.title}
+          <SharedTitle slug={project.slug}>{project.title}</SharedTitle>
         </h1>
         <div>
           <p className="label text-muted">
@@ -99,10 +108,11 @@ export default async function ProjectPage({ params }: Props) {
         <Link href={`/projects/${next.slug}`} className="group block">
           <span className="label text-muted">Next project</span>
           <span className="display mt-2 block text-[clamp(1.875rem,4.5vw,3.25rem)] text-balance transition-colors duration-150 group-hover:text-accent">
-            {next.title}
+            <SharedTitle slug={next.slug}>{next.title}</SharedTitle>
           </span>
         </Link>
       </nav>
     </article>
+    </PageTransition>
   );
 }

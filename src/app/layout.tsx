@@ -2,14 +2,19 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { person, seo } from "@/content";
+import { openGraph } from "@/lib/openGraph";
+import { siteUrl } from "@/lib/site";
 import { themeScript } from "@/lib/theme";
 import { display, mono, text } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title: { default: seo.title, template: `%s | ${person.shortName.join(" ")}` },
   description: seo.description,
+  authors: [{ name: person.fullName }],
+  openGraph,
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -25,10 +30,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${display.variable} ${text.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <a
           href="#main"
           className="label absolute left-4 z-20 -translate-y-full bg-ink px-4 py-3 text-bg focus:translate-y-4"
