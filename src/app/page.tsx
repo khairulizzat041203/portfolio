@@ -1,9 +1,9 @@
 import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
 import { Experience } from "@/components/Experience";
+import { Explain } from "@/components/Explain";
 import { Hero } from "@/components/Hero";
 import { Projects } from "@/components/Projects";
-import { SectionShell } from "@/components/SectionShell";
 import { Skills } from "@/components/Skills";
 
 export default function Home() {
@@ -11,9 +11,7 @@ export default function Home() {
     <>
       <Hero />
       <Projects />
-      <SectionShell id="explain">
-        <p className="mt-4 text-muted">[Built in Phase 3]</p>
-      </SectionShell>
+      <Explain />
       <About />
       <Experience />
       <Skills />

@@ -159,6 +159,37 @@ export const projects: Project[] = [
   },
 ];
 
+/** The "Explain a prediction" demo. The made-up formula itself is in lib/explain.ts. */
+export const demo = {
+  intro: "Move a slider and watch each feature push the score up or down.",
+  notice: "Demonstration with synthetic data. Not medical advice.",
+  scoreLabel: "Risk score, out of 100",
+  startLabel: "Made-up average",
+  endLabel: "This person",
+  features: {
+    age: { label: "Age", unit: "years" },
+    sugar: { label: "Blood sugar", unit: "of 10" },
+    pressure: { label: "Blood pressure", unit: "of 10" },
+    exercise: { label: "Exercise", unit: "hours a week" },
+    sleep: { label: "Sleep", unit: "hours a night" },
+  },
+  examplesLabel: "Start from",
+  examples: [
+    { label: "Mixed", person: { age: 62, sugar: 8, pressure: 4, exercise: 6, sleep: 6 } },
+    { label: "Mostly low", person: { age: 31, sugar: 3, pressure: 4, exercise: 7, sleep: 8 } },
+    { label: "Mostly high", person: { age: 70, sugar: 8, pressure: 8, exercise: 1, sleep: 5 } },
+  ],
+  tip: "Try this: choose Mixed, then raise blood pressure. The blood sugar bar grows too, although you did not touch it, because this model treats the two together as worse than each alone.",
+  how: {
+    title: "How the bars are calculated",
+    text: [
+      "The features, the people and the formula are all invented for this page. The blood sugar and blood pressure scales run from 0 to 10 and do not match real units.",
+      "The method is real. For every change, the page tries all 32 combinations of known and unknown features, and shares the score between them. These are exact Shapley values, the idea behind the SHAP explanations in RenalAI.",
+      "That is why the bars always add up: start at the average of 64 invented people, follow each push, and you arrive at the score.",
+    ],
+  },
+};
+
 /** Words around the interactive drawing on each case-study page. */
 export const drawings = {
   renalai: {

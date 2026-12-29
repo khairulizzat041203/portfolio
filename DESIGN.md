@@ -1,6 +1,6 @@
 # DESIGN.md
 
-Status: **approved 29 December 2026**. Phases 1 and 2 built.
+Status: **approved 29 December 2026**. Phases 1 to 3 built.
 
 ## 1. Concept: "Shows its working"
 
