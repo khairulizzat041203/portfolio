@@ -19,11 +19,11 @@ On a Mac or Linux, write `npm` instead of `npm.cmd`.
 
 All the text is in [src/content.ts](src/content.ts). You do not need to touch any other file.
 
-**Fill in a missing fact.** Missing facts look like `todo("GitHub URL")` and show on the site as `[ADD: GitHub URL]`. Replace the whole `todo(...)` with your text in quotes:
+**Fill in a missing fact.** Missing facts look like `todo("resume PDF file")` and show on the site as `[ADD: resume PDF file]`. Replace the whole `todo(...)` with your text in quotes:
 
 ```ts
-github: todo("GitHub URL") as string,        // before
-github: "https://github.com/your-name",      // after
+resume: todo("resume PDF file") as string,   // before
+resume: "/resume.pdf",                       // after
 ```
 
 List everything still missing:

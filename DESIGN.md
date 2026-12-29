@@ -76,7 +76,7 @@ Sizes: 12, 14, 16, 18, 22, 30, 46, 72, plus the hero. Headlines scale with `clam
 Projects come before About because a recruiter has 30 seconds. Contact stays in the header on every page.
 
 **Case studies** (`/projects/renalai`, `/projects/covid-dashboard`, `/projects/ai-assistant-usage`) follow problem, approach, result. Each has its own drawing:
-- **RenalAI**: a before/after slider showing the leakage fix. Before: scaling, TF-IDF and SMOTE sit outside cross-validation. After: they sit inside each fold. A diagram only, no invented scores.
+- **RenalAI**: a before/after slider showing the leakage fix. Before: scaling and TF-IDF sit outside cross-validation. After: they sit inside each fold. A diagram only, no invented scores.
 - **COVID-19 dashboard**: a grid of filters recombining (state, age group, gender, vaccination status). No figures unless you supply them.
 - **AI assistant usage**: a small network with a signal passing back through it.
 
@@ -120,10 +120,4 @@ Projects come before About because a recruiter has 30 seconds. Contact stays in 
 
 ## 10. Known placeholders
 
-1. `[ADD: GitHub URL]`
-2. `[ADD: resume PDF file]`
-3. `[ADD: RenalAI best metric]` such as recall or ROC-AUC
-4. `[ADD: RenalAI GitHub link]`
-5. `[ADD: COVID-19 dashboard result]` one finding or outcome
-6. `[ADD: AI assistant usage result]` which model did best, and its score
-7. `[ADD: project screenshots]` optional: RenalAI (no patient data) and the Power BI dashboard
+Run `npm run placeholders` for the current list.
