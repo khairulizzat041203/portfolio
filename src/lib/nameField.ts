@@ -47,6 +47,16 @@ const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 const smooth = (n: number) => n * n * (3 - 2 * n);
 const easeOut = (n: number) => 1 - (1 - n) ** 4;
 
+const maskFont = (fontFamily: string) => `750 200px ${fontFamily}`;
+
+/** The first use of the font at this size is slow. Doing it early keeps it out of the drawing step. */
+export function warmUp(words: string[], fontFamily: string) {
+  const context = document.createElement("canvas").getContext("2d");
+  if (!context) return;
+  context.font = maskFont(fontFamily);
+  for (const line of [words.join(" "), ...words]) context.measureText(line);
+}
+
 export function createNameField(
   canvas: HTMLCanvasElement,
   { words, fontFamily, still }: Options,
@@ -111,7 +121,7 @@ export function createNameField(
     const m = mask.getContext("2d", { willReadFrequently: true })!;
     m.scale(1 / MASK_SCALE, 1 / step);
     m.translate(0, -top);
-    m.font = `750 200px ${fontFamily}`;
+    m.font = maskFont(fontFamily);
     const lines = small ? words : [words.join(" ")];
     const gap = small ? 20 : 0;
     const lineHeight = (bottom - top - gap * (lines.length - 1)) / lines.length;

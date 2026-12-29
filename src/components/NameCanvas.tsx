@@ -34,11 +34,14 @@ export function NameCanvas({ words, button }: Props) {
       const element = canvas.current;
       if (!element) return;
       const fontFamily = getComputedStyle(element).fontFamily;
-      const [{ createNameField }] = await Promise.all([
+      const [{ createNameField, warmUp }] = await Promise.all([
         import("@/lib/nameField"),
         document.fonts.load(`750 200px ${fontFamily}`, text),
       ]);
       if (id !== run) return; // Unmounted or restarted while loading.
+      warmUp(text.split(" "), fontFamily);
+      await idle();
+      if (id !== run) return;
       field.current = createNameField(element, {
         words: text.split(" "),
         fontFamily,

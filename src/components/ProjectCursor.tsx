@@ -1,10 +1,7 @@
 "use client";
 
-import { LazyMotion, useMotionValue, useSpring } from "motion/react";
-import * as m from "motion/react-m";
 import { useEffect, useRef, useState } from "react";
-
-const loadFeatures = () => import("@/lib/motionFeatures").then((module) => module.default);
+import { makeSpring } from "@/lib/spring";
 
 /**
  * The hero's baseline, following a mouse across the project list. The normal
@@ -12,7 +9,7 @@ const loadFeatures = () => import("@/lib/motionFeatures").then((module) => modul
  */
 export function ProjectCursor() {
   const root = useRef<HTMLLIElement>(null);
-  const x = useSpring(useMotionValue(0), { stiffness: 500, damping: 40, mass: 0.5 });
+  const line = useRef<HTMLSpanElement>(null);
   const [row, setRow] = useState<{ top: number; height: number } | null>(null);
 
   useEffect(() => {
@@ -20,6 +17,9 @@ export function ProjectCursor() {
     const allowed = window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
     if (!list) return;
     let current: Element | null = null;
+    const x = makeSpring({ stiffness: 500, damping: 40, mass: 0.5 }, (value) => {
+      if (line.current) line.current.style.transform = `translateX(${value}px)`;
+    });
 
     function onMove(event: PointerEvent) {
       if (event.pointerType !== "mouse" || !allowed.matches) return;
@@ -40,19 +40,19 @@ export function ProjectCursor() {
     list.addEventListener("pointermove", onMove);
     list.addEventListener("pointerleave", onLeave);
     return () => {
+      x.stop();
       list.removeEventListener("pointermove", onMove);
       list.removeEventListener("pointerleave", onLeave);
     };
-  }, [x]);
+  }, []);
 
   return (
     <li ref={root} aria-hidden="true" className="contents">
-      <LazyMotion features={loadFeatures} strict>
-        <m.span
-          className="pointer-events-none absolute left-0 -z-1 w-px bg-accent transition-opacity duration-150"
-          style={{ x, top: row?.top ?? 0, height: row?.height ?? 0, opacity: row ? 1 : 0 }}
-        />
-      </LazyMotion>
+      <span
+        ref={line}
+        className="pointer-events-none absolute left-0 -z-1 w-px bg-accent transition-opacity duration-150"
+        style={{ top: row?.top ?? 0, height: row?.height ?? 0, opacity: row ? 1 : 0 }}
+      />
     </li>
   );
 }

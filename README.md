@@ -1,6 +1,6 @@
 # Khairul Izzat: portfolio
 
-A portfolio for an AI / machine learning developer. Built with Next.js, TypeScript, Tailwind CSS and Motion. The design is explained in [DESIGN.md](DESIGN.md).
+A portfolio for an AI / machine learning developer. Built with Next.js, TypeScript and Tailwind CSS. The design is explained in [DESIGN.md](DESIGN.md).
 
 ## Run it on your computer
 

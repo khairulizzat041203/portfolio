@@ -1,36 +1,46 @@
 "use client";
 
-import { LazyMotion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
-import * as m from "motion/react-m";
-import type { PointerEvent, ReactNode } from "react";
+import { useEffect, useRef, type PointerEvent, type ReactNode } from "react";
+import { makeSpring, type Spring } from "@/lib/spring";
 
-const loadFeatures = () => import("@/lib/motionFeatures").then((module) => module.default);
 const PULL = 6;
 const spring = { stiffness: 260, damping: 18, mass: 0.4 };
 
 /** Pulls its child up to 6px toward a mouse pointer. */
 export function Magnetic({ children }: { children: ReactNode }) {
-  const reduced = useReducedMotion();
-  const x = useSpring(useMotionValue(0), spring);
-  const y = useSpring(useMotionValue(0), spring);
+  const inner = useRef<HTMLDivElement>(null);
+  const springs = useRef<{ x: Spring; y: Spring } | null>(null);
+
+  useEffect(() => {
+    const at = { x: 0, y: 0 };
+    const move = (axis: "x" | "y") => (value: number) => {
+      at[axis] = value;
+      if (inner.current) inner.current.style.transform = `translate(${at.x}px, ${at.y}px)`;
+    };
+    const pair = { x: makeSpring(spring, move("x")), y: makeSpring(spring, move("y")) };
+    springs.current = pair;
+    return () => {
+      pair.x.stop();
+      pair.y.stop();
+    };
+  }, []);
 
   function onPointerMove(event: PointerEvent<HTMLDivElement>) {
-    if (reduced || event.pointerType !== "mouse") return;
+    if (event.pointerType !== "mouse") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const box = event.currentTarget.getBoundingClientRect();
-    x.set(((event.clientX - box.left) / box.width - 0.5) * 2 * PULL);
-    y.set(((event.clientY - box.top) / box.height - 0.5) * 2 * PULL);
+    springs.current?.x.set(((event.clientX - box.left) / box.width - 0.5) * 2 * PULL);
+    springs.current?.y.set(((event.clientY - box.top) / box.height - 0.5) * 2 * PULL);
   }
 
   function onPointerLeave() {
-    x.set(0);
-    y.set(0);
+    springs.current?.x.set(0);
+    springs.current?.y.set(0);
   }
 
   return (
-    <LazyMotion features={loadFeatures} strict>
-      <div onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>
-        <m.div style={{ x, y }}>{children}</m.div>
-      </div>
-    </LazyMotion>
+    <div onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>
+      <div ref={inner}>{children}</div>
+    </div>
   );
 }

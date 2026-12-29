@@ -91,7 +91,7 @@ Projects come before About because a recruiter has 30 seconds. Contact stays in 
 
 ## 7. Technical choices
 
-- Next.js App Router, TypeScript, Tailwind, Motion (the current name of Framer Motion). No GSAP.
+- Next.js App Router, TypeScript, Tailwind. No animation library: the two spring effects use a small function in `src/lib/spring.ts`, which keeps the first load light.
 - **No OGL or three.js.** The sketch shows about 1,400 rectangles, which Canvas 2D can draw. This saves the whole library.
 - Canvas starts after first paint, caps pixel ratio at 2, and stops when off screen or when the tab is hidden.
 - Pages are static. All text lives in `content.ts`. Missing facts are typed placeholders, so one command can list them.
