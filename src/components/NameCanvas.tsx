@@ -53,7 +53,7 @@ export function NameCanvas() {
   return (
     <div className="relative">
       <div
-        className="relative h-[min(46svh,20rem)] touch-pan-y px-(--gutter) py-8 sm:h-[min(46svh,27rem,30vw+7rem,100svh-23.5rem)] sm:py-14"
+        className="relative h-[min(46svh,20rem)] touch-pan-y px-(--gutter) py-8 sm:h-[max(13rem,min(46svh,27rem,30vw+7rem,100svh-23.5rem))] sm:py-14"
       >
         <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full font-display" />
         <noscript>

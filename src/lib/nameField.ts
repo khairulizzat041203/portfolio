@@ -6,6 +6,8 @@
  * The loop only runs while something is moving, so an idle page costs nothing.
  */
 
+import { makeRandom } from "./random";
+
 interface Bar {
   x: number;
   y: number;
@@ -44,12 +46,6 @@ const FLICK_SPEED = 2.2; // px per ms
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 const smooth = (n: number) => n * n * (3 - 2 * n);
 const easeOut = (n: number) => 1 - (1 - n) ** 4;
-
-/** Seeded, so the name looks the same on every visit and resize. */
-function makeRandom(seed: number) {
-  let state = seed;
-  return () => (state = (state * 16807) % 2147483647) / 2147483647;
-}
 
 export function createNameField(
   canvas: HTMLCanvasElement,
@@ -104,6 +100,8 @@ export function createNameField(
     const right = width - parseFloat(style.paddingRight);
     const top = parseFloat(style.paddingTop);
     const bottom = height - parseFloat(style.paddingBottom);
+
+    if (bottom - top < step) return;
 
     const mask = document.createElement("canvas");
     // Low resolution on purpose: one pixel row per row of bars is enough.

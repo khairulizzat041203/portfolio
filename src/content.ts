@@ -43,12 +43,14 @@ export interface Project {
 }
 
 export interface Job {
+  kind: "Work" | "Education";
   role: string;
   place: string;
-  start: string; // YYYY-MM
-  end: string; // YYYY-MM
+  /** YYYY-MM when the month is known, or just YYYY. */
+  start: string;
+  end: string;
   dates: string;
-  points: string[];
+  points?: string[];
 }
 
 export const person = {
@@ -157,9 +159,43 @@ export const projects: Project[] = [
   },
 ];
 
-/** This site is public: keep the Encorp Berhad points generic. */
-export const jobs: Job[] = [
+/** Words around the interactive drawing on each case-study page. */
+export const drawings = {
+  renalai: {
+    slider: "Compare before and after the leakage fix",
+    before: {
+      title: "Before.",
+      text: "Scaling, TF-IDF and SMOTE learn from all the data, so the held-out fold (pink) has already influenced the model that it is meant to test.",
+    },
+    after: {
+      title: "After.",
+      text: "The same steps sit inside the pipeline and learn from the training folds only. The held-out fold (hollow) stays unseen.",
+    },
+    note: "Drag across the drawing. Five folds are drawn as an example.",
+  },
+  "covid-dashboard": {
+    prompt: "Group the blocks by",
+    filters: ["State", "Age group", "Gender", "Vaccination status"],
+    note: "Illustration only, not real figures. The pink blocks are the same ones each time: a filter regroups the same records.",
+  },
+  "ai-assistant-usage": {
+    button: "Run one training step",
+    captions: {
+      idle: "Press to send a signal through the network.",
+      forward: "Forward: the inputs become a prediction.",
+      back: "Back: the error adjusts each connection.",
+    },
+    note: "Illustration of backpropagation, not the real network size.",
+  },
+};
+
+/**
+ * Newest first. The timeline draws each entry to scale from start and end.
+ * This site is public: keep the Encorp Berhad points generic.
+ */
+export const experience: Job[] = [
   {
+    kind: "Work",
     role: "Technology & Digital Intern",
     place: "Encorp Berhad",
     start: "2026-09",
@@ -173,6 +209,15 @@ export const jobs: Job[] = [
     ],
   },
   {
+    kind: "Education",
+    role: "Bachelor of Information Systems (Hons.) in Intelligent Systems Engineering",
+    place: "UiTM Shah Alam",
+    start: "2024",
+    end: "2026",
+    dates: "2024 - 2026",
+  },
+  {
+    kind: "Work",
     role: "Intern",
     place: "District education office, Kota Setar",
     start: "2024-03",
@@ -183,21 +228,69 @@ export const jobs: Job[] = [
       "Helped run STEM workshops on Arduino, robotics, 3D printing and VR",
     ],
   },
-];
-
-export const education = [
   {
-    school: "UiTM Shah Alam",
-    award: "Bachelor of Information Systems (Hons.) in Intelligent Systems Engineering",
-    dates: "2024 - 2026",
+    kind: "Education",
+    role: "Diploma in Computer Science",
+    place: "UiTM Arau",
+    start: "2022",
+    end: "2024",
+    dates: "2022 - 2024",
   },
-  { school: "UiTM Arau", award: "Diploma in Computer Science", dates: "2022 - 2024" },
 ];
 
-export const skills = [
-  { group: "Programming and web", items: ["Python", "Java", "C++", "C", "R", "PHP", "JavaScript", "HTML", "CSS"] },
-  { group: "Data and analytics", items: ["WEKA", "RapidMiner", "Power BI", "Tableau"] },
-  { group: "Databases", items: ["MySQL", "Oracle SQL", "MongoDB"] },
-  { group: "Currently learning", items: ["LLM applications", "RAG", "AI agents", "PowerApps", "Power Automate"] },
-  { group: "Languages", items: ["Malay (native)", "English (intermediate)", "Japanese (basic)"] },
+export const experienceNote =
+  "Bars are drawn to scale. Hollow ends mark years where only the year is given, not the month.";
+
+export interface Skill {
+  name: string;
+  /** Where it was used, or the level, shown beside the skill. Leave out if there is nothing to show. */
+  usedIn?: string;
+}
+
+export const skills: { group: string; items: Skill[] }[] = [
+  {
+    group: "Programming and web",
+    items: [
+      { name: "Python", usedIn: "RenalAI" },
+      { name: "Java" },
+      { name: "C++" },
+      { name: "C" },
+      { name: "R" },
+      { name: "PHP", usedIn: "2024 internship" },
+      { name: "JavaScript" },
+      { name: "HTML", usedIn: "2024 internship" },
+      { name: "CSS", usedIn: "2024 internship" },
+    ],
+  },
+  {
+    group: "Data and analytics",
+    items: [
+      { name: "Power BI", usedIn: "COVID-19 dashboard, 2026 internship" },
+      { name: "Tableau" },
+      { name: "WEKA" },
+      { name: "RapidMiner" },
+    ],
+  },
+  {
+    group: "Databases",
+    items: [{ name: "MySQL", usedIn: "2024 internship" }, { name: "Oracle SQL" }, { name: "MongoDB" }],
+  },
+  {
+    group: "Currently learning",
+    items: [
+      { name: "LLM applications" },
+      { name: "RAG" },
+      { name: "AI agents" },
+      { name: "PowerApps" },
+      { name: "Power Automate" },
+    ],
+  },
+  {
+    group: "Languages",
+    items: [
+      { name: "Malay", usedIn: "native" },
+      { name: "English", usedIn: "intermediate" },
+      { name: "Japanese", usedIn: "basic" },
+    ],
+  },
 ];

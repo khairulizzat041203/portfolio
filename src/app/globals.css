@@ -132,6 +132,64 @@
   display: none;
 }
 
+/* An invisible range input laid over a drawing. The accent line is its handle. */
+@utility wipe {
+  appearance: none;
+  background: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 2.5rem;
+    height: 12rem;
+    background: none;
+  }
+  &::-moz-range-thumb {
+    width: 2.5rem;
+    height: 12rem;
+    border: 0;
+    background: none;
+  }
+}
+
+/* Lines and bars are drawn as they scroll into view. Browsers without
+   scroll-driven animation simply show them finished. */
+@keyframes draw-x {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes draw-y {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 2rem;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .draw-x,
+    .draw-y {
+      transform-origin: 0 0;
+      animation: draw-x linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    .draw-y {
+      animation-name: draw-y;
+    }
+    .rise {
+      animation: rise var(--ease) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+}
+
 @keyframes menu-in {
   from {
     opacity: 0;
@@ -150,6 +208,7 @@
   ::before,
   ::after {
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     animation-duration: 0.01ms !important;
   }
 }
