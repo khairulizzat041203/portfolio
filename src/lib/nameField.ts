@@ -107,7 +107,7 @@ export function createNameField(
 
     const mask = document.createElement("canvas");
     // Low resolution on purpose: one pixel row per row of bars is enough.
-    const rows = Math.ceil((height - top) / step);
+    const rows = Math.floor((bottom - top) / step);
     mask.width = Math.floor(width / MASK_SCALE);
     mask.height = rows;
     const m = mask.getContext("2d", { willReadFrequently: true })!;
